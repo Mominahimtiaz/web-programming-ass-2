@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Planetarium | Milky Way</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Additional styles for index page – full‑screen background + hidden content */
+        body.index-page {
+            background: url('images/solarsystem.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+        /* Hero section with button */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-bottom: 1rem;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            text-shadow: 0 0 20px black;
+        }
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 1rem auto;
+        }
+        .reveal-btn {
+            background: #ffcc00;
+            color: #0a0f2a;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 3rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 0 20px rgba(255,204,0,0.5);
+        }
+        .reveal-btn:hover {
+            transform: scale(1.05);
+        }
+        /* Hidden content (original Milky Way page) */
+        .hidden-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            pointer-events: none;
+        }
+        .hidden-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        /* Ensure videos and images behave normally inside */
+        .hidden-content img, .hidden-content video {
+            max-width: 100%;
+            border-radius: 1.5rem;
+            margin: 1rem 0;
+        }
+        .planet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .planet-card {
+            background: rgba(30, 40, 70, 0.7);
+            border-radius: 1.5rem;
+            padding: 1rem;
+            text-align: center;
+        }
+        .planet-card a {
+            color: #ffcc00;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            .reveal-btn { font-size: 1.2rem; padding: 0.7rem 1.5rem; }
+        }
+    </style>
+</head>
+<body class="index-page">
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+    <div class="logo">🌌 BIG PLANETARIUM</div>
+    <nav aria-label="Main navigation">
+        <ul>
+            <li><a href="index.html">🌠 Milky Way</a></li>
+            <li><a href="earth.html">🌍 Earth</a></li>
+            <li><a href="mars.html">🔴 Mars</a></li>
+            <li><a href="saturn.html">🪐 Saturn</a></li>
+            <li><a href="uranus.html">💧 Uranus</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="main">
+    <div class="hero">
+        <h1>The Milky Way Galaxy</h1>
+        <p>Our home among billions of stars. Click below to explore.</p>
+        <button id="revealBtn" class="reveal-btn">✨ Explore the Milky Way ✨</button>
+    </div>
+
+    <!-- This is your original Milky Way content (videos, images, text, planet grid) -->
+    <div id="originalContent" class="hidden-content">
+        <h1>The Milky Way Galaxy</h1>
+        <img src="images/milkyway.jpg" alt="Milky Way galaxy stretching across a dark night sky">
+
+        <p>Our home galaxy – a majestic spiral of billions of stars. The Milky Way contains our Sun and all the planets we explore on this site.</p>
+
+        <h2>🎥 Milky Way Timelapse</h2>
+        <video controls width="100%">
+            <source src="videos/milkyway1.mp4" type="video/mp4">
+            Your browser doesn't support video. <a href="videos/milkyway1.mp4">Download video</a>.
+        </video>
+        <details><summary>📝 Transcript</summary><p>Timelapse of the Milky Way rotating across a dark, starry sky.</p></details>
+
+        <h2>🎥 Structure of the Milky Way</h2>
+        <video controls width="100%">
+            <source src="videos/milkyway2.mp4" type="video/mp4">
+            <a href="videos/milkyway2.mp4">Download video</a>.
+        </video>
+        <details><summary>📝 Transcript</summary><p>Animation showing the barred spiral structure of our galaxy.</p></details>
+
+        <h2>✨ Explore our planets</h2>
+        <div class="planet-grid">
+            <div class="planet-card"><h3>Earth</h3><img src="images/earth.jpg" alt="Earth"><br><a href="earth.html">Visit Earth →</a></div>
+            <div class="planet-card"><h3>Mars</h3><img src="images/mars.jpg" alt="Mars"><br><a href="mars.html">Visit Mars →</a></div>
+            <div class="planet-card"><h3>Saturn</h3><img src="images/saturn.jpg" alt="Saturn"><br><a href="saturn.html">Visit Saturn →</a></div>
+            <div class="planet-card"><h3>Uranus</h3><img src="images/uranus.jpg" alt="Uranus"><br><a href="uranus.html">Visit Uranus →</a></div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>©️ 2025 Big Planetarium – Bristol. Space for everyone.</p>
+</footer>
+
+<script>
+    const revealBtn = document.getElementById('revealBtn');
+    const content = document.getElementById('originalContent');
+    revealBtn.addEventListener('click', () => {
+        content.classList.add('visible');
+        revealBtn.textContent = '✨ Content revealed! ✨';
+        revealBtn.disabled = true;
+        revealBtn.style.opacity = '0.7';
+        // Scroll to the content smoothly
+        content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+</script>
+
+</body>
+</html>

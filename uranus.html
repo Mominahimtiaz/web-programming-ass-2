@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Big Planetarium | Uranus</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body.uranus-page {
+            background: radial-gradient(circle at 60% 40%, #1a3a4a, #00101a);
+            background-attachment: fixed;
+        }
+        .hero { text-align: center; padding: 3rem 1rem; margin-bottom: 1rem; }
+        .hero h1 { font-size: 4rem; text-shadow: 0 0 20px black; }
+        .hero p { font-size: 1.5rem; max-width: 800px; margin: 1rem auto; }
+        .reveal-btn {
+            background: #ffcc00; color: #0a0f2a; border: none; padding: 1rem 2rem;
+            font-size: 1.5rem; font-weight: bold; border-radius: 3rem; cursor: pointer;
+            transition: transform 0.2s; box-shadow: 0 0 20px rgba(255,204,0,0.5);
+        }
+        .reveal-btn:hover { transform: scale(1.05); }
+        .hidden-content {
+            max-width: 1200px; margin: 0 auto; background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px); border-radius: 2rem; padding: 2rem;
+            opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease;
+            pointer-events: none;
+        }
+        .hidden-content.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        video, img { max-width: 100%; border-radius: 1.5rem; margin: 1rem 0; }
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            .reveal-btn { font-size: 1.2rem; padding: 0.7rem 1.5rem; }
+        }
+    </style>
+</head>
+<body class="uranus-page">
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+    <div class="logo">🌌 BIG PLANETARIUM</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">🌠 Milky Way</a></li>
+            <li><a href="earth.html">🌍 Earth</a></li>
+            <li><a href="mars.html">🔴 Mars</a></li>
+            <li><a href="saturn.html">🪐 Saturn</a></li>
+            <li><a href="uranus.html">💧 Uranus</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="main">
+    <div class="hero">
+        <h1>Uranus – The Sideways Planet</h1>
+        <p>Discover the ice giant that rolls on its side.</p>
+        <button id="revealBtn" class="reveal-btn">✨ Explore Uranus ✨</button>
+    </div>
+
+    <div id="originalContent" class="hidden-content">
+        <img src="images/uranus.jpg" alt="Pale blue Uranus">
+
+        <h2>🎥 Uranus Rotation</h2>
+        <video controls width="100%">
+            <source src="videos/uranus1.mp4" type="video/mp4">
+            <a href="videos/uranus1.mp4">Download video</a>.
+        </video>
+        <details><summary>📝 Transcript</summary><p>Animated rotation showing 98° axis tilt.</p></details>
+
+        <h2>🎥 Rings and Moons</h2>
+        <video controls width="100%">
+            <source src="videos/uranus2.mp4" type="video/mp4">
+            <a href="videos/uranus2.mp4">Download video</a>.
+        </video>
+        <details><summary>📝 Transcript</summary><p>Faint rings and five largest moons.</p></details>
+
+        <h2>🌀 Did you know?</h2>
+        <ul>
+            <li>84 Earth years to orbit the Sun</li>
+            <li>42 years of light, 42 years of darkness at poles</li>
+            <li>13 rings, 27 moons</li>
+        </ul>
+
+        <button data-fact-target="uranusFact">Show fun fact</button>
+        <div id="uranusFact" class="fact">🧊 Originally called "George's Star" after King George III.</div>
+    </div>
+</main>
+
+<footer><p>©️ 2025 Big Planetarium</p></footer>
+<script src="js/script.js"></script>
+<script>
+    const revealBtn = document.getElementById('revealBtn');
+    const content = document.getElementById('originalContent');
+    revealBtn.addEventListener('click', () => {
+        content.classList.add('visible');
+        revealBtn.textContent = '✨ Content revealed! ✨';
+        revealBtn.disabled = true;
+        revealBtn.style.opacity = '0.7';
+        content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+</script>
+</body>
+</html>

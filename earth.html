@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Planetarium | Earth</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Button + reveal styles (same as index page) */
+        body.earth-page {
+            background: radial-gradient(circle at 20% 30%, #0a2f2a, #021a10);
+            background-attachment: fixed;
+        }
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-bottom: 1rem;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            text-shadow: 0 0 20px black;
+        }
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 1rem auto;
+        }
+        .reveal-btn {
+            background: #ffcc00;
+            color: #0a0f2a;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 3rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 0 20px rgba(255,204,0,0.5);
+        }
+        .reveal-btn:hover {
+            transform: scale(1.05);
+        }
+        .hidden-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            pointer-events: none;
+        }
+        .hidden-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        video, img {
+            max-width: 100%;
+            border-radius: 1.5rem;
+            margin: 1rem 0;
+        }
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            .reveal-btn { font-size: 1.2rem; padding: 0.7rem 1.5rem; }
+        }
+    </style>
+</head>
+<body class="earth-page">
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+    <div class="logo">🌌 BIG PLANETARIUM</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">🌠 Milky Way</a></li>
+            <li><a href="earth.html">🌍 Earth</a></li>
+            <li><a href="mars.html">🔴 Mars</a></li>
+            <li><a href="saturn.html">🪐 Saturn</a></li>
+            <li><a href="uranus.html">💧 Uranus</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="main">
+    <div class="hero">
+        <h1>Earth – Our Living Planet</h1>
+        <p>Discover the beauty of our home from space.</p>
+        <button id="revealBtn" class="reveal-btn">✨ Explore Earth ✨</button>
+    </div>
+
+    <div id="originalContent" class="hidden-content">
+        <img src="images/earth.jpg" alt="Earth from space">
+
+        <h2>🎥 Earth from Space</h2>
+        <video controls width="100%">
+            <source src="videos/earth1.mp4" type="video/mp4">
+            <a href="videos/earth1.mp4">Download video</a>.
+        </video>
+        <details><summary>📝 Transcript</summary><p>NASA footage of Earth from the ISS.</p></details>
+
+        <h2>🎥 Earth's Atmosphere</h2>
+        <video controls width="100%">
+            <source src="videos/earth2.mp4" type="video/mp4">
+            <a href="videos/earth2.mp4">Download video</a>.
+        </video>
+        <details><summary>📝 Transcript</summary><p>The thin blue atmosphere against space.</p></details>
+
+        <h2>🔭 Quick facts</h2>
+        <ul>
+            <li>Diameter: 12,742 km</li>
+            <li>Day length: 24 hours</li>
+            <li>71% of Earth's surface is water</li>
+        </ul>
+
+        <button data-fact-target="earthFact">Show fun fact</button>
+        <div id="earthFact" class="fact">🌱 Earth is the only planet not named after a Roman or Greek god.</div>
+    </div>
+</main>
+
+<footer><p>©️ 2025 Big Planetarium – Bristol</p></footer>
+<script src="js/script.js"></script>
+<script>
+    const revealBtn = document.getElementById('revealBtn');
+    const content = document.getElementById('originalContent');
+    revealBtn.addEventListener('click', () => {
+        content.classList.add('visible');
+        revealBtn.textContent = '✨ Content revealed! ✨';
+        revealBtn.disabled = true;
+        revealBtn.style.opacity = '0.7';
+        content.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+</script>
+</body>
+</html>
